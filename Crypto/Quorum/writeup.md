@@ -73,47 +73,10 @@ Change the code after the ceremony.
 
 ## Solve script
 
-Needs `pip install pycryptodome`. Put it next to `quorum.py` and the CSVs.
-
-```python
-import csv
-import quorum
-from quorum import gmul, unseal
-
-# lookup tables, the plain python gmul/ginv are too slow for this many loops
-INV = [0] + [quorum.ginv(a) for a in range(1, 256)]
-MUL = [[gmul(a, b) for b in range(256)] for a in range(256)]
-
-
-def load(path):
-    rows = list(csv.reader(open(path)))[1:]          # skip header
-    return {int(h): (int(x), bytes.fromhex(s)) for h, x, s in rows}
-
-
-M = load("shares_meera.csv")
-K = load("shares_kabir.csv")
-
-cand = [set(range(256)) for _ in range(32)]
-
-for hour in M:
-    a, sa = M[hour]
-    b, sb = K[hour]
-    a2, b2 = MUL[a][a], MUL[b][b]
-    det_inv = INV[MUL[a][b2] ^ MUL[a2][b]]
-    for i in range(32):
-        for s in list(cand[i]):
-            u = sa[i] ^ s
-            v = sb[i] ^ s
-            c1 = MUL[det_inv][MUL[u][b2] ^ MUL[a2][v]]
-            c2 = MUL[det_inv][MUL[a][v] ^ MUL[b][u]]
-            if c1 == 0 or c2 == 0:          # impossible, dealer never uses 0
-                cand[i].discard(s)
-
-print([len(c) for c in cand])                # should be all 1s
-key = bytes(min(c) for c in cand)
-print(key.hex())
-print(unseal(open("vault.enc", "rb").read(), key).decode())
-```
+The full solver is in [`solve.py`](solve.py). Drop it next to `quorum.py` and the
+two CSVs and run it (`pip install pycryptodome` first). It uses GF(256) lookup
+tables because the plain-Python `gmul`/`ginv` are far too slow for 1080 hours x
+32 bytes x 256 candidates.
 
 ## Takeaways
 

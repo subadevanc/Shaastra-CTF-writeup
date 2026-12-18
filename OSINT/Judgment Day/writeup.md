@@ -1,16 +1,28 @@
-# Judgment Day — OSINT write-up
+# Judgment Day - OSINT
 
 **Flag:** `Shaastra{end.of.the.world.secret}`
 
-## Follow the resume link
+## Following the trail
 
-The resume links to the fictional candidate's GitHub profile, `Dave-Synthmort`. Its pinned `genesis` repository describes a goal-pursuing agent orchestrator with planning, self-reflection, and recursive agent spawning. The README says it was formerly named **TECHCOM** and points to `genesis/config.py` and `genesis/vault.py` for further clues.
+The challenge gives a resume (`resume.pdf`). The only external link on it is a
+GitHub profile, `Dave-Synthmort`. Its pinned repo `genesis` is an "agent
+orchestrator", and the README casually mentions it was formerly called
+**TECHCOM** and points at `genesis/config.py` and `genesis/vault.py`.
 
-The repository's configuration sets `DAY_ZERO` to `1997-08-29T02:14:00`, matching the candidate's resume birth date of 29 August 1997. The vault implementation documents its unseal key as a date in `DDMMYYYY` format, so the key is `29081997`.
+Two things lined up:
 
-## Recover the deleted `.env`
+- `config.py` sets `DAY_ZERO = 1997-08-29T02:14:00` - same as the candidate's
+  resume birthday, 29 Aug 1997. (Also the Judgment Day date from Terminator,
+  hence the challenge name.)
+- `vault.py` says its unseal key is a date in `DDMMYYYY` format.
 
-The ciphertext is not in the current checkout. It appears in the public Git history, in a commit that adds `.env` and a later commit named `oops` that deletes it. Clone the linked repository and inspect the history:
+So the key is `29081997`.
+
+## Digging the deleted secret out of history
+
+The sealed blob isn't in the current checkout. `git log` showed a commit adding
+`.env` and a later one literally named `oops` deleting it - classic. I pulled it
+straight from history:
 
 ```bash
 git clone https://github.com/Dave-Synthmort/genesis.git
@@ -19,19 +31,22 @@ git log --all --oneline -- .env
 git show 55a22ca -- .env
 ```
 
-The deleted file contains this sealed value:
+which gives:
 
 ```text
 sealed:1997082902140000d2a6c0de008849eae297b2ef60329a83ba6c300ea10642924b01e9c36f2d7d0376257c897b13a44d203382ae2da68c471d65bdee1e
 ```
 
-The vault module uses PBKDF2-HMAC-SHA256 with its embedded salt and round count. Run its unseal routine with the date key:
+## Unsealing
+
+`vault.py` does PBKDF2-HMAC-SHA256 with a baked-in salt and round count, so I
+just fed the key and blob to its own module rather than reimplementing it:
 
 ```bash
 python3 -m genesis.vault 29081997 \
-  'sealed:1997082902140000d2a6c0de008849eae297b2ef60329a83ba6c300ea10642924b01e9c36f2d7d0376257c897b13a44d203382ae2da68c471d65bdee1e'
+  'sealed:1997082902140000...bdee1e'
+# Shaastra{end.of.the.world.secret}
 ```
 
-## Result
-
-Decryption returns `Shaastra{end.of.the.world.secret}`. The repository evidence identifies the confidential project as **TECHCOM**, later presented publicly as **Genesis**.
+All of it in [`solve.sh`](solve.sh). The confidential project is TECHCOM, later
+rebranded Genesis.

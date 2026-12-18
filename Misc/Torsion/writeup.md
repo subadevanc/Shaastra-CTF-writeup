@@ -63,7 +63,7 @@ c   = rhs * pow(k, -1, 251) % 251
 
 For the very first step (`j == 0`) I use `k = 3`, `op = +`.
 
-Full script:
+Full script ([`solve.py`](solve.py)):
 
 ```python
 import sys

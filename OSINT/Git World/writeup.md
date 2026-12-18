@@ -1,4 +1,4 @@
-# Git World — Shaastra CTF Prelims Round 2
+# Git World - Shaastra CTF Prelims Round 2
 
 **Category:** osint (really a git-forensics one)
 **Points:** ~51 (40 solves)
@@ -9,7 +9,7 @@
 > Can you navigate the twists and turns of the file and find the flag?
 >
 > Download the attached repository and dig through its history. `git log` shows
-> more commits than the latest file content lets on — and there's more than one
+> more commits than the latest file content lets on - and there's more than one
 > branch.
 
 So we get a zipped repo and the prompt basically tells us the plan: the working
@@ -70,7 +70,7 @@ d1f4af4 sixth commit    -> Here is the flag for you:
 ```
 
 So the **seventh commit** leaks the first chunk: `Shaastra{m@`. And the **fourth
-commit** is a signpost — it literally says *"This Commit helps you find 2nd part
+commit** is a signpost - it literally says *"This Commit helps you find 2nd part
 of flag"* but the file body doesn't contain any flag text. That mismatch is the
 hint: the 2nd part isn't in the file, it's somewhere else on that commit.
 
@@ -93,16 +93,16 @@ $ git cat-file -p 54f67a5b
 And here is the last part: _g1t_commit}
 ```
 
-That `flag.txt` only exists in the tree of `f1d52f5` — the **side** branch's
+That `flag.txt` only exists in the tree of `f1d52f5` - the **side** branch's
 "last commit". `master` never sees it. So:
 
-- last part → `_g1t_commit}`
+- last part -> `_g1t_commit}`
 
 ## The missing middle: hidden in commit metadata
 
 Two parts down, one to go, and the "2nd part" signpost commit had no flag text in
 its file. Blobs are exhausted, so the only place left on a commit is its
-*metadata* — author/committer/date. Dump the raw commit objects:
+*metadata* - author/committer/date. Dump the raw commit objects:
 
 ```bash
 $ git cat-file -p 5f1fc36 | head
@@ -114,27 +114,29 @@ committer ster_!n <ster--n@gitworld.example> 1736194003 +0530
 fourth commit
 ```
 
-Every other commit is authored by `user1`, `user2`, … but the fourth commit —
-the one that told us to look here — is authored by **`ster_!n`**. That's the
+Every other commit is authored by `user1`, `user2`, ... but the fourth commit -
+the one that told us to look here - is authored by **`ster_!n`**. That's the
 middle part. (You can also pull it straight out with
 `git log --format='%an' | sort -u`, where `ster_!n` sticks out like a sore
 thumb.)
 
-- 2nd part → `ster_!n`
+- 2nd part -> `ster_!n`
 
 ## Assembling
 
 | Part | Where | Value |
 |------|-------|-------|
-| 1st  | `seventh commit` → `msg.txt` | `Shaastra{m@` |
-| 2nd  | `fourth commit` → **author name** | `ster_!n` |
-| last | `side` branch `last commit` → `flag.txt` | `_g1t_commit}` |
+| 1st  | `seventh commit` -> `msg.txt` | `Shaastra{m@` |
+| 2nd  | `fourth commit` -> **author name** | `ster_!n` |
+| last | `side` branch `last commit` -> `flag.txt` | `_g1t_commit}` |
 
 ```
 Shaastra{m@ster_!n_g1t_commit}
 ```
 
-Which, de-leeted, just reads **"master in git commit"** — `m@ster` + `!n` +
+The commands I used, start to finish, are in [`solve.sh`](solve.sh).
+
+Which, de-leeted, just reads **"master in git commit"** - `m@ster` + `!n` +
 `g1t_commit`. A fitting name for a challenge that makes you rummage through two
 branches, old file versions, a stray second file, and a forged author field.
 

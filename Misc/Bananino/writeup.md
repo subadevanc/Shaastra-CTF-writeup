@@ -55,7 +55,9 @@ So if I guess `k[0]`, the other 11 chars are fixed. `k[0]` can only be one of 62
 
 ## 4. Solver
 
-Pull the two tables straight out of the binary and search:
+
+
+Pull the two tables straight out of the binary and search (full script: [`solve.py`](solve.py)):
 
 ```python
 import string

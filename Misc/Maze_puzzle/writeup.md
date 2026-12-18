@@ -1,4 +1,4 @@
-# Maze_puzzle — Shaastra CTF Prelims Round 2
+# Maze_puzzle - Shaastra CTF Prelims Round 2
 
 **Category:** misc
 **Points:** ~95 (8 solves)
@@ -6,7 +6,7 @@
 
 ## The challenge
 
-> You wake up inside a dark labyrinth with no map and no binary — only a live
+> You wake up inside a dark labyrinth with no map and no binary - only a live
 > terminal to the server. Navigate step by step using `w`, `s`, `a`, `d`, and pay
 > close attention to every response you get back. Some directions are blocked by
 > walls, others let you move forward and backtrack, and certain wrong turns will
@@ -39,14 +39,14 @@ Move>
 
 So the protocol is dead simple, three kinds of reply:
 
-- `Blocked by a wall.` → nothing happens, you stay put. **Safe.**
-- `Moved. (exits: N)` → you stepped one cell over; `N` is how many open
+- `Blocked by a wall.` -> nothing happens, you stay put. **Safe.**
+- `Moved. (exits: N)` -> you stepped one cell over; `N` is how many open
   passages that new cell has (including the one you came from).
-- …and a third reply I hadn't seen yet: the "end your run" one. If you step on a
+- ...and a third reply I hadn't seen yet: the "end your run" one. If you step on a
   bad tile the connection just dies.
 
 The `(exits: N)` counter is the only sense you have. At the start cell only `d`
-works (exits: 1). After moving right you're in a cell with exits: 2 — one of
+works (exits: 1). After moving right you're in a cell with exits: 2 - one of
 those is the way back.
 
 ## The annoying part
@@ -54,7 +54,7 @@ those is the way back.
 Two things make this more than a hand-walk:
 
 1. **Some moves are fatal and you don't know which until you try.** When you die,
-   the run is over — you have to reconnect and start from the entrance again.
+   the run is over - you have to reconnect and start from the entrance again.
 2. **The server rate-limits connections.** Reconnecting too fast gives
    `Connection refused`, so every reconnect needs a retry-with-backoff loop.
 
@@ -67,23 +67,25 @@ Classic depth-first maze search, with a twist for the "death = lose the
 session" rule:
 
 - Track my position as `(x, y)` coordinates (`w/s/a/d` = up/down/left/right).
-- Keep a `visited` set so I never walk back into a cell I've already been — that
+- Keep a `visited` set so I never walk back into a cell I've already been - that
   kills loops and keeps the search finite.
 - Keep `path` = the exact sequence of good moves from the entrance to where I am
   right now.
 - At each cell try `w, s, a, d` in order:
-  - **wall** → ignore, try the next direction.
-  - **moved** → record the new cell, recurse into it, and when that subtree is
+  - **wall** -> ignore, try the next direction.
+  - **moved** -> record the new cell, recurse into it, and when that subtree is
     exhausted, step back the opposite way (backtracking is allowed by the rules).
-  - **death** → remember `(x, y, dir)` as deadly, **reconnect**, replay `path` to
+  - **death** -> remember `(x, y, dir)` as deadly, **reconnect**, replay `path` to
     get back to exactly where I was, and carry on with the next direction.
-  - **flag** → done.
+  - **flag** -> done.
 
 Because the script remembers every deadly tile, a death is only ever paid for
 once. The reconnect just quietly replays the known-good prefix and picks up where
 it left off.
 
 ## The solver
+
+Full script in [`solve.py`](solve.py):
 
 ```python
 import socket, time
@@ -182,7 +184,7 @@ The safe route from entrance to exit:
 d d s s s s d d d d d d s s d d d d s s s s
 ```
 
-Mostly "go right, go down" — a fairly straight path once you ignore the traps,
+Mostly "go right, go down" - a fairly straight path once you ignore the traps,
 which is exactly why letting the script eat the deaths was so much comfier than
 doing it by hand.
 
