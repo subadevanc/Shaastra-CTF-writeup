@@ -1,5 +1,8 @@
 # Scan Mania - OSINT / forensics
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{Th!s_1s_the_fl@g}`
 
 The archive is a single 100 MiB disk image, `diskkkk.img`.

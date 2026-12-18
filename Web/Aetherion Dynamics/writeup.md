@@ -1,5 +1,8 @@
 # Aetherion Dynamics
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Category:** web
 **Challenge:** Aetherion Dynamics - Infrastructure Beyond Limits
 **Flag:** `Shaastra{Wh1ch_D3v_L3ft_D3bug_M0d3_F1r3_H1m}`

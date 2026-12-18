@@ -1,5 +1,8 @@
 # Torsion (Shaastra CTF, misc) - writeup
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{s3lf_r3wr1t1ng_0pc0d3s}`
 
 Challenge: a flag checker written in Befunge-93 on an 80x25 torus. You get the program and a small reference interpreter. The hint says patching is up to you, but it "might not like that".

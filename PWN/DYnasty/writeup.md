@@ -1,5 +1,8 @@
 # DYnasty - pwn
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Service:** `34.100.195.217:5000`
 **Flag:** `Shaastra{th3_n0rth_r3m3mb3rs_3v3ry_r3turn_4ddr3ss}`
 

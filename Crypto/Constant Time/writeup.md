@@ -1,5 +1,8 @@
 # Constant Time - crypto
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{no.inverse.no.nonlinearity.no.secret.a6d3}`
 
 Files in the archive:

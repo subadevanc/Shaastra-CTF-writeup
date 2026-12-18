@@ -1,5 +1,8 @@
 # Git World - Shaastra CTF Prelims Round 2
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Category:** osint (really a git-forensics one)
 **Points:** ~51 (40 solves)
 **Flag:** `Shaastra{m@ster_!n_g1t_commit}`

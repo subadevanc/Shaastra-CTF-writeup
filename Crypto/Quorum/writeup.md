@@ -1,5 +1,8 @@
 # crypto/Quorum - Shaastra (18 solves / 216 pts)
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{never.zero.is.never.random.c58e}`
 
 ## The challenge

@@ -1,5 +1,8 @@
 # Laggy Tetris - Shaastra CTF Prelims Round 2
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Category:** web
 **Points:** 467 (0 solves at the time)
 **Flag:** `Shaastra{n3v3r_g0nn4_g1v3_y0u_4n_I_p13c3}`

@@ -1,5 +1,8 @@
 # ERROR 404! - pwn
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Service:** `34.100.195.217:5001`
 **Flag:** `Shaastra{th3_c4k3_w4s_4_l13_but_th3_0v3rfl0w_w4s_r34l}`
 

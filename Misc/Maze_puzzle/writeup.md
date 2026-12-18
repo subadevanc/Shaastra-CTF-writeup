@@ -1,5 +1,8 @@
 # Maze_puzzle - Shaastra CTF Prelims Round 2
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Category:** misc
 **Points:** ~95 (8 solves)
 **Flag:** `Shaastra{y0u_3sc4p3d_th3_gl4d3_n0w_run_m4z3_runn3r}`

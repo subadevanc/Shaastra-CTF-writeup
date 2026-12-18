@@ -1,5 +1,8 @@
 # Judgment Day - OSINT
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{end.of.the.world.secret}`
 
 ## Following the trail

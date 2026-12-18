@@ -1,5 +1,8 @@
 # Bananino (Shaastra CTF, misc/rev, 197 pts)
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{k3y_g3n_m4k3s_m3_d1zzy}`
 **Key:** `R3V3RS3M4NGO`
 

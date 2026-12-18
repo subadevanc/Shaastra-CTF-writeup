@@ -1,5 +1,8 @@
 # web/404
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Category:** web
 **Service:** `http://34.100.195.217:8082`
 **Flag:** `Shaastra{th353_4r3_n0t_th3_p4g3s_y0u_4r3_l00k1ng_f0r}`

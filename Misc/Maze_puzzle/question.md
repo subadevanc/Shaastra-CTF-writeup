@@ -1,0 +1,11 @@
+# misc/Maze_puzzle
+
+*Shaastra CTF Prelims Round 2 - 374 solves / 54 points*
+
+> You wake up inside a dark labyrinth with no map and no binary - only a live terminal to the server. Navigate step by step using w, s, a, and d, and pay close attention to every response you get back.
+> 
+> Some directions are blocked by walls, others let you move forward and backtrack, and certain wrong turns will end your run on the spot. Find a safe route to the exit to claim the flag.
+
+**Flag format:** `Shaastra{...}`
+
+**Connect to the live service: nc 34.100.195.217 5002**

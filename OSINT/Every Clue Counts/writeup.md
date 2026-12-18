@@ -1,5 +1,8 @@
 # Every Clue Counts - OSINT
 
+*Challenge prompt: [question.md](question.md) - [screenshot](question.jpg)*
+
+
 **Flag:** `Shaastra{900_NICOLLET_MALL}`
 
 All I got was a torn receipt:
